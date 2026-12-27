@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAuth, useFormFactor, listRecentProjects, listAllSpaces } from '@immediately-run/sdk';
+import { openExternal } from '@immediately-run/sdk/openExternal';
 import App from './App';
 
 vi.mock('@immediately-run/sdk', () => ({
@@ -10,6 +11,8 @@ vi.mock('@immediately-run/sdk', () => ({
   listRecentProjects: vi.fn(),
   listAllSpaces: vi.fn(),
 }));
+
+vi.mock('@immediately-run/sdk/openExternal', () => ({ openExternal: vi.fn(() => Promise.resolve()) }));
 
 vi.mock('@immediately-run/omnibox', () => ({
   Omnibox: () => <div data-testid="omnibox" />,
@@ -57,10 +60,12 @@ describe('App', () => {
         expect(a.getAttribute('target')).toBe('_top');
       }
     }
-    // and the one external anchor opens a new tab, not the frame
+    // and the one external anchor names a new tab, not the frame, and the host opens it
     const external = anchors.find((a) => a.getAttribute('href')!.startsWith('https://'));
     expect(external).toBeDefined();
     expect(external!.getAttribute('target')).toBe('_blank');
+    expect(fireEvent.click(external!)).toBe(false);
+    expect(vi.mocked(openExternal)).toHaveBeenCalledWith(external!.getAttribute('href'));
   });
 
   it("open paste box: no app-level gradient primary remains — the Run is the package's own", async () => {
