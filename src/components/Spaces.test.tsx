@@ -54,9 +54,9 @@ describe('Spaces', () => {
     await screen.findByText('Household');
     const manages = Array.from(container.querySelectorAll('.sp-manage'));
     expect(manages.map((a) => a.getAttribute('href'))).toEqual([
-      '/spaces?space=space-1',
-      '/spaces?space=space-2',
-      '/spaces?space=space-3',
+      '/spaces/space-1',
+      '/spaces/space-2',
+      '/spaces/space-3',
     ]);
   });
 

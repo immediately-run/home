@@ -42,9 +42,8 @@ export default function Spaces({ layout }: { layout: 'list' | 'strip' }) {
   // and 1d draw them; the phone 1e heading carries none). Both links target
   // the same path on purpose: the manager renders its create entry whenever
   // it is full-tab with no create-intent parameter (verified 2026-09-04), so
-  // there is no `?create=1` for a second link to spell. `?space=<id>`
-  // selects the space only for an owner; for a writer or reader the link
-  // still lands in the manager, on its list — accepted, not worked around.
+  // there is no `?create=1` for a second link to spell. A row's link,
+  // `/spaces/<id>`, opens that space for every member, whatever the role.
   const links =
     layout === 'list' ? (
       <>
