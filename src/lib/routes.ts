@@ -19,9 +19,9 @@ export function editRoute(project: RecentProject): string {
   return `/edit/${project.provider}/${project.namespace}/${project.repository}/${project.ref}/files/${ENTRY}`;
 }
 
-/** The spaces mode, optionally deep-linked at one space (`/spaces/<id>`; the
- *  manager checks who owns it). The id is in the path because the host drops the
- *  query of a navigation that an app asks for. */
+/** The spaces mode, optionally at one space (`/spaces/<id>`, for every member of
+ *  it). The id is in the path because the host drops the query of a navigation
+ *  that an app asks for. */
 export function spacesRoute(spaceId?: string): string {
   return spaceId ? `/spaces/${encodeURIComponent(spaceId)}` : '/spaces';
 }

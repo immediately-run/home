@@ -17,7 +17,7 @@ export function openExternalOnClick(href: string) {
       const code = (error as { code?: unknown } | null)?.code;
       const noHost = code === undefined && error instanceof Error && error.message.includes(NO_HOST_TRANSPORT);
       if (code === 'unsupported' || noHost) window.open(href, '_blank', 'noreferrer');
-      // `declined` is the person saying no. Any other refusal is the host's to explain.
+      // `declined` is the person saying no. The host shows nothing for any other refusal.
       else if (code !== 'declined') console.warn(`[home] the host did not open ${href}: ${String(code ?? error)}`);
     });
   };
