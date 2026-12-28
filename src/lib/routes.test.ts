@@ -33,9 +33,9 @@ describe('routes', () => {
     expect(editRoute({ ...project, ref: 'feat/x' })).toBe('/edit/github/acme/todo/feat/x/files/src/App.tsx');
   });
 
-  it("spacesRoute deep-links at one space when given an id (?space= — the manager's selection parameter)", () => {
+  it("spacesRoute deep-links at one space when given an id, in the path (the host drops a query)", () => {
     expect(spacesRoute()).toBe('/spaces');
-    expect(spacesRoute('space-1')).toBe('/spaces?space=space-1');
+    expect(spacesRoute('space-1')).toBe('/spaces/space-1');
   });
 
   it("every route helper's first segment is one of the seven modes", () => {
